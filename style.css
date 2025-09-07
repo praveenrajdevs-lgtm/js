@@ -1,0 +1,144 @@
+body {
+  margin: 0;
+  height: 2753px;
+  width: 1680px;
+  font-family: "Poppins";
+}
+
+.container {
+  background-color: #232830;
+  height: 100%;
+  padding: 225.5px 263.5px;
+}
+
+#header {
+  height: 515px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 60px;
+}
+
+#nav {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  color: #ffffff;
+}
+
+#header-btn {
+  display: flex;
+  gap: 30px;
+  font-size: 24px;
+}
+
+#header-cmp {
+  font-size: 30px;
+}
+
+#title {
+  width: 844px;
+  height: 391px;
+  text-align: center;
+}
+
+#header-main {
+  font-family: "Recursive";
+  font-size: 71px;
+  color: #ff7575;
+}
+
+#header-submain {
+  font-family: "Poppins";
+  font-size: 29px;
+  color: #ffffff;
+}
+
+#category {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 150px;
+}
+
+#icons {
+  display: flex;
+  width: 24px;
+  height: 24px;
+}
+
+#icons img {
+  margin-right: 8px;
+}
+
+#category-list {
+  display: flex;
+  gap: 25px;
+  font-family: "Recursive";
+  font-size: 27px;
+  color: #909090;
+}
+
+#articles {
+  width: 1244px;
+  height: 1391px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-content: space-between;
+  margin-bottom: 150px;
+}
+
+.art {
+  background-color: #ffffff;
+  height: 439px;
+  width: 390px;
+  border-radius: 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: center;
+  text-align: center;
+}
+
+.art img {
+  width: 337.07965087890625px;
+  height: 160px;
+}
+
+.art .p1 {
+  font-size: 19px;
+  font-weight: 900;
+  width: 337.07965087890625px;
+  height: 58px;
+}
+
+.art .p2 {
+  font-size: 16px;
+  width: 326.7256774902344px;
+  height: 72px;
+}
+
+.art .p3 {
+  font-size: 16px;
+}
+
+#pagination {
+  display: flex;
+  width: 478px;
+  height: 47px;
+  justify-content: space-evenly;
+  overflow: hidden;
+  margin-left: 385px;
+}
+
+#pagination div {
+  font-family: "Recursive";
+  font-size: 25px;
+  color: #909090;
+}
+
+#pagination #div2 {
+  font-family: "Recursive";
+  color: #ff7575;
+}
