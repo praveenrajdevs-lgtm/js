@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASHWANTHAN - The Speed Champion! 🏎️</title>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #1a1a2e;
+    font-family: 'Comic Neue', cursive;
+    overflow-x: hidden;
+  }
+
+  /* COVER PAGE */
+  .cover {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #ff6b35, #f7c59f, #efefd0, #004e89, #1a1a2e);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    padding: 40px 20px;
+  }
+
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 10px,
+      rgba(255,255,255,0.03) 10px,
+      rgba(255,255,255,0.03) 20px
+    );
+  }
+
+  .comic-title {
+    font-family: 'Bangers', cursive;
+    font-size: clamp(50px, 12vw, 120px);
+    color: #FFD700;
+    text-shadow:
+      6px 6px 0 #FF4500,
+      -3px -3px 0 #FF0000,
+      12px 12px 20px rgba(0,0,0,0.8);
+    letter-spacing: 8px;
+    line-height: 1;
+    z-index: 1;
+    animation: titlePulse 2s ease-in-out infinite alternate;
+  }
+
+  @keyframes titlePulse {
+    from { transform: scale(1); }
+    to { transform: scale(1.05); }
+  }
+
+  .comic-subtitle {
+    font-family: 'Bangers', cursive;
+    font-size: clamp(20px, 5vw, 50px);
+    color: #fff;
+    text-shadow: 3px 3px 0 #FF4500;
+    letter-spacing: 4px;
+    margin: 10px 0 20px;
+    z-index: 1;
+  }
+
+  .cover-car {
+    font-size: clamp(80px, 20vw, 200px);
+    z-index: 1;
+    animation: carBounce 1s ease-in-out infinite alternate;
+    filter: drop-shadow(0 20px 30px rgba(0,0,0,0.5));
+  }
+
+  @keyframes carBounce {
+    from { transform: translateY(0) rotate(-3deg); }
+    to { transform: translateY(-15px) rotate(3deg); }
+  }
+
+  .birthday-badge {
+    background: #FF4500;
+    color: #FFD700;
+    font-family: 'Bangers', cursive;
+    font-size: clamp(16px, 4vw, 28px);
+    padding: 15px 40px;
+    border-radius: 50px;
+    border: 4px solid #FFD700;
+    letter-spacing: 3px;
+    z-index: 1;
+    margin-top: 20px;
+    box-shadow: 0 8px 25px rgba(255,69,0,0.5);
+    animation: badgeSpin 3s ease-in-out infinite;
+  }
+
+  @keyframes badgeSpin {
+    0%, 100% { transform: rotate(-2deg); }
+    50% { transform: rotate(2deg); }
+  }
+
+  .speed-lines {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0; left: 0;
+    overflow: hidden;
+    z-index: 0;
+  }
+
+  .speed-line {
+    position: absolute;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, rgba(255,215,0,0.4), transparent);
+    animation: speedLine 1.5s linear infinite;
+  }
+
+  @keyframes speedLine {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(100vw); }
+  }
+
+  /* COMIC PAGES */
+  .comic-book {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+
+  .page-title {
+    font-family: 'Bangers', cursive;
+    font-size: clamp(30px, 6vw, 60px);
+    color: #FFD700;
+    text-align: center;
+    text-shadow: 3px 3px 0 #FF4500;
+    margin: 40px 0 20px;
+    letter-spacing: 4px;
+  }
+
+  .comic-grid {
+    display: grid;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  .grid-2 { grid-template-columns: 1fr 1fr; }
+  .grid-3 { grid-template-columns: 1fr 1fr 1fr; }
+  .grid-1 { grid-template-columns: 1fr; }
+  .grid-big-small { grid-template-columns: 2fr 1fr; }
+  .grid-small-big { grid-template-columns: 1fr 2fr; }
+
+  .panel {
+    border: 5px solid #000;
+    border-radius: 8px;
+    position: relative;
+    overflow: hidden;
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .panel-red { background: linear-gradient(135deg, #ff6b6b, #ee5a24); }
+  .panel-blue { background: linear-gradient(135deg, #74b9ff, #0984e3); }
+  .panel-yellow { background: linear-gradient(135deg, #fdcb6e, #e17055); }
+  .panel-green { background: linear-gradient(135deg, #55efc4, #00b894); }
+  .panel-purple { background: linear-gradient(135deg, #a29bfe, #6c5ce7); }
+  .panel-orange { background: linear-gradient(135deg, #fd79a8, #e84393); }
+  .panel-dark { background: linear-gradient(135deg, #2d3436, #636e72); }
+  .panel-sky { background: linear-gradient(135deg, #81ecec, #00cec9); }
+  .panel-fire { background: linear-gradient(135deg, #ff7675, #d63031, #fdcb6e); }
+  .panel-night { background: linear-gradient(135deg, #2c3e50, #4a00e0, #8e2de2); }
+  .panel-grass { background: linear-gradient(135deg, #56ab2f, #a8e063, #56ab2f); }
+  .panel-gold { background: linear-gradient(135deg, #f7971e, #ffd200); }
+
+  .panel-emoji {
+    font-size: clamp(50px, 10vw, 100px);
+    line-height: 1;
+    filter: drop-shadow(3px 3px 5px rgba(0,0,0,0.3));
+    margin-bottom: 10px;
+    animation: emojiFloat 3s ease-in-out infinite alternate;
+  }
+
+  @keyframes emojiFloat {
+    from { transform: translateY(0); }
+    to { transform: translateY(-8px); }
+  }
+
+  .panel-emoji-big {
+    font-size: clamp(80px, 15vw, 150px);
+  }
+
+  .speech-bubble {
+    background: white;
+    border: 4px solid #000;
+    border-radius: 20px;
+    padding: 10px 15px;
+    position: relative;
+    font-family: 'Comic Neue', cursive;
+    font-weight: 700;
+    font-size: clamp(11px, 2.5vw, 16px);
+    color: #000;
+    margin-top: 10px;
+    max-width: 95%;
+    box-shadow: 3px 3px 0 #000;
+  }
+
+  .speech-bubble::before {
+    content: '';
+    position: absolute;
+    bottom: -20px;
+    left: 30px;
+    border: 10px solid transparent;
+    border-top-color: #000;
+  }
+
+  .speech-bubble::after {
+    content: '';
+    position: absolute;
+    bottom: -13px;
+    left: 34px;
+    border: 7px solid transparent;
+    border-top-color: white;
+  }
+
+  .thought-bubble {
+    background: white;
+    border: 4px solid #000;
+    border-radius: 50px;
+    padding: 10px 15px;
+    font-family: 'Comic Neue', cursive;
+    font-weight: 700;
+    font-size: clamp(11px, 2.5vw, 16px);
+    color: #000;
+    margin-top: 10px;
+    max-width: 95%;
+    box-shadow: 3px 3px 0 #000;
+  }
+
+  .shout-bubble {
+    background: #FFD700;
+    border: 4px solid #000;
+    clip-path: polygon(5% 25%, 0% 50%, 5% 75%, 25% 75%, 50% 100%, 75% 75%, 95% 75%, 100% 50%, 95% 25%, 75% 25%, 50% 0%, 25% 25%);
+    padding: 20px;
+    font-family: 'Bangers', cursive;
+    font-size: clamp(13px, 3vw, 20px);
+    color: #000;
+    letter-spacing: 2px;
+    margin-top: 10px;
+    text-align: center;
+    width: 130px;
+    height: 130px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .panel-caption {
+    font-family: 'Bangers', cursive;
+    font-size: clamp(14px, 3vw, 22px);
+    color: #fff;
+    text-shadow: 2px 2px 0 #000;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+  }
+
+  .panel-text {
+    font-family: 'Comic Neue', cursive;
+    font-weight: 700;
+    font-size: clamp(11px, 2vw, 15px);
+    color: #fff;
+    text-shadow: 1px 1px 0 #000;
+    line-height: 1.4;
+  }
+
+  .sound-effect {
+    font-family: 'Bangers', cursive;
+    font-size: clamp(30px, 8vw, 80px);
+    color: #FFD700;
+    text-shadow: 4px 4px 0 #FF4500, -2px -2px 0 #000;
+    letter-spacing: 5px;
+    transform: rotate(-5deg);
+    display: block;
+  }
+
+  .narrator-box {
+    background: #FFD700;
+    border: 3px solid #000;
+    padding: 8px 15px;
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    font-family: 'Comic Neue', cursive;
+    font-weight: 700;
+    font-size: clamp(10px, 2vw, 13px);
+    color: #000;
+    border-radius: 5px;
+    max-width: 80%;
+  }
+
+  /* ACTION LINES */
+  .action-lines {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    background: repeating-conic-gradient(
+      from 0deg at 50% 50%,
+      rgba(255,255,255,0.05) 0deg 5deg,
+      transparent 5deg 10deg
+    );
+    pointer-events: none;
+  }
+
+  /* FINAL PAGE */
+  .final-page {
+    background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+    border-radius: 20px;
+    padding: 60px 40px;
+    text-align: center;
+    margin: 20px 0 40px;
+    border: 8px solid #FFD700;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .final-page::before {
+    content: '🌟';
+    font-size: 200px;
+    position: absolute;
+    opacity: 0.05;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .final-title {
+    font-family: 'Bangers', cursive;
+    font-size: clamp(35px, 8vw, 80px);
+    color: #FFD700;
+    text-shadow: 5px 5px 0 #FF4500;
+    letter-spacing: 5px;
+    margin-bottom: 20px;
+    animation: titlePulse 1.5s ease-in-out infinite alternate;
+  }
+
+  .final-text {
+    font-family: 'Comic Neue', cursive;
+    font-weight: 700;
+    font-size: clamp(16px, 3vw, 24px);
+    color: #fff;
+    line-height: 1.8;
+    margin: 20px 0;
+  }
+
+  .stars-row {
+    font-size: clamp(30px, 6vw, 60px);
+    letter-spacing: 10px;
+    margin: 20px 0;
+    animation: starsSpin 4s linear infinite;
+    display: block;
+  }
+
+  @keyframes starsSpin {
+    0% { letter-spacing: 10px; }
+    50% { letter-spacing: 20px; }
+    100% { letter-spacing: 10px; }
+  }
+
+  .cars-parade {
+    font-size: clamp(30px, 7vw, 70px);
+    letter-spacing: 5px;
+    display: block;
+    margin: 20px 0;
+    animation: parade 3s linear infinite;
+  }
+
+  @keyframes parade {
+    from { transform: translateX(-20px); }
+    to { transform: translateX(20px); }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .grid-2, .grid-3, .grid-big-small, .grid-small-big {
+      grid-template-columns: 1fr;
+    }
+    .panel { min-height: 160px; }
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: #1a1a2e; }
+  ::-webkit-scrollbar-thumb { background: #FFD700; border-radius: 4px; }
+
+  .page-divider {
+    text-align: center;
+    color: #FFD700;
+    font-family: 'Bangers', cursive;
+    font-size: 20px;
+    letter-spacing: 5px;
+    margin: 10px 0;
+    opacity: 0.6;
+  }
+
+  .confetti-row {
+    font-size: 30px;
+    text-align: center;
+    letter-spacing: 5px;
+    display: block;
+    margin: 10px 0;
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== COVER PAGE ===== -->
+<div class="cover">
+  <div class="speed-lines">
+    <div class="speed-line" style="top:15%; animation-delay:0s; width:60%;"></div>
+    <div class="speed-line" style="top:30%; animation-delay:0.3s; width:80%;"></div>
+    <div class="speed-line" style="top:50%; animation-delay:0.6s; width:40%;"></div>
+    <div class="speed-line" style="top:65%; animation-delay:0.9s; width:70%;"></div>
+    <div class="speed-line" style="top:80%; animation-delay:1.2s; width:55%;"></div>
+  </div>
+
+  <div class="comic-subtitle">⚡ BIRTHDAY SPECIAL EDITION ⚡</div>
+  <div class="comic-title">ASHWANTHAN</div>
+  <div class="comic-subtitle">THE SPEED CHAMPION</div>
+  <div class="cover-car">🏎️</div>
+  <div class="birthday-badge">🎂 HAPPY 6th BIRTHDAY! 🎂</div>
+</div>
+
+<!-- ===== COMIC BOOK ===== -->
+<div class="comic-book">
+
+  <div class="page-title">📖 CHAPTER 1: THE BIRTHDAY MORNING</div>
+
+  <!-- PAGE 1 -->
+  <div class="comic-grid grid-2">
+
+    <div class="panel panel-sky">
+      <div class="narrator-box">One sunny morning in a magical city...</div>
+      <div class="panel-emoji">🌅</div>
+      <div class="panel-caption">VROOOM CITY — 6:00 AM</div>
+      <div class="panel-text">The sun rose over Vrooom City, the fastest place on Earth!</div>
+    </div>
+
+    <div class="panel panel-yellow">
+      <div class="panel-emoji panel-emoji-big">🛏️</div>
+      <div class="speech-bubble">"Today feels... DIFFERENT!"</div>
+      <div class="panel-caption">ASHWANTHAN WAKES UP!</div>
+    </div>
+
+  </div>
+
+  <div class="comic-grid grid-1">
+    <div class="panel panel-fire" style="min-height:250px;">
+      <div class="action-lines"></div>
+      <div class="panel-emoji panel-emoji-big">⚡🏎️⚡</div>
+      <div class="panel-caption" style="font-size:clamp(20px,5vw,40px);">HE REMEMBERS — IT'S HIS BIRTHDAY!!!</div>
+      <span class="sound-effect">WHOOOOSH!</span>
+    </div>
+  </div>
+
+  <div class="comic-grid grid-3">
+    <div class="panel panel-green">
+      <div class="panel-emoji">🎂</div>
+      <div class="speech-bubble">"I am SIX today! SIX is the best number EVER!"</div>
+    </div>
+    <div class="panel panel-blue">
+      <div class="panel-emoji">🦸</div>
+      <div class="panel-caption">HIS POWER ACTIVATES!</div>
+      <div class="panel-text">A magical glow surrounds Ashwanthan. Today, he is no ordinary boy...</div>
+    </div>
+    <div class="panel panel-purple">
+      <div class="panel-emoji">🏆</div>
+      <div class="panel-caption">TODAY HE IS...</div>
+      <div class="thought-bubble">THE SPEED CHAMPION!</div>
+    </div>
+  </div>
+
+  <div class="page-divider">— 💨 — 💨 — 💨 —</div>
+  <div class="page-title">📖 CHAPTER 2: THE GREAT RACE CHALLENGE</div>
+
+  <!-- PAGE 2 -->
+  <div class="comic-grid grid-big-small">
+    <div class="panel panel-dark" style="min-height:280px;">
+      <div class="narrator-box">Meanwhile, across Vrooom City...</div>
+      <div class="action-lines"></div>
+      <div class="panel-emoji panel-emoji-big">😈🚗</div>
+      <div class="panel-caption">TURBO VILLAIN APPEARS!</div>
+      <div class="panel-text">The evil Turbo Villain was the fastest racer in the world. He was MEAN. He was SNEAKY. He had NEVER lost a race.</div>
+    </div>
+    <div class="panel panel-red">
+      <div class="panel-emoji">📢</div>
+      <div class="speech-bubble" style="transform:rotate(-2deg);">"I challenge the BIRTHDAY BOY to a race! If I win — NO MORE BIRTHDAYS in Vrooom City!!"</div>
+    </div>
+  </div>
+
+  <div class="comic-grid grid-1">
+    <div class="panel panel-night" style="min-height:200px;">
+      <div class="action-lines"></div>
+      <span class="sound-effect" style="font-size:clamp(40px,10vw,100px);">GASP!!!</span>
+      <div class="panel-text" style="font-size:clamp(14px,3vw,20px); margin-top:10px;">The whole city heard the challenge. Everyone was SCARED. Everyone looked at one person...</div>
+    </div>
+  </div>
+
+  <div class="comic-grid grid-3">
+    <div class="panel panel-sky">
+      <div class="panel-emoji">👴</div>
+      <div class="speech-bubble">"Only ASHWANTHAN can save us!"</div>
+    </div>
+    <div class="panel panel-green">
+      <div class="panel-emoji">👩</div>
+      <div class="speech-bubble">"He's the fastest boy alive!"</div>
+    </div>
+    <div class="panel panel-yellow">
+      <div class="panel-emoji">🧒</div>
+      <div class="speech-bubble">"Go Ashwanthan! You can do it!"</div>
+    </div>
+  </div>
+
+  <div class="page-divider">— 🏁 — 🏁 — 🏁 —</div>
+  <div class="page-title">📖 CHAPTER 3: THE MAGIC GARAGE</div>
+
+  <!-- PAGE 3 -->
+  <div class="comic-grid grid-1">
+    <div class="panel panel-purple" style="min-height:250px;">
+      <div class="narrator-box">Ashwanthan ran to his MAGIC GARAGE...</div>
+      <div class="panel-emoji panel-emoji-big">🔧🚗⚡</div>
+      <div class="panel-caption">THE MAGIC GARAGE OF CHAMPIONS</div>
+      <div class="panel-text">Inside were cars of EVERY kind — racing cars, monster trucks, muscle cars, formula ones, and one very special car...</div>
+    </div>
+  </div>
+
+  <div class="comic-grid grid-3">
+    <div class="panel panel-red">
+      <div class="panel-emoji">🏎️</div>
+      <div class="panel-caption">THUNDER RED</div>
+      <div class="panel-text">The Racing Supercar — goes 0 to 300 in 1 second!</div>
+    </div>
+    <div class="panel panel-blue">
+      <div class="panel-emoji">🚙</div>
+      <div class="panel-caption">STORM BLUE</div>
+      <div class="panel-text">The Monster Muscle Car — as strong as 10 elephants!</div>
+    </div>
+    <div class="panel panel-gold">
+      <div class="panel-emoji">✨🚗✨</div>
+      <div class="panel-caption">THE BIRTHDAY BLAZE</div>
+      <div class="panel-text">His most powerful car — only works on birthdays!</div>
+    </div>
+  </div>
+
+  <div class="comic-grid grid-small-big">
+    <div class="panel panel-orange">
+      <div class="panel-emoji">🤔</div>
+      <div class="thought-bubble">"Which car should I choose...?"</div>
+    </div>
+    <div class="panel panel-fire" style="min-height:220px;">
+      <div class="action-lines"></div>
+      <div class="panel-emoji panel-emoji-big">💥</div>
+      <div class="panel-caption">THE BIRTHDAY BLAZE GLOWS!</div>
+      <div class="panel-text">Suddenly, the Birthday Blaze lit up with golden fire — it CHOSE Ashwanthan!</div>
+      <span class="sound-effect" style="font-size:clamp(25px,5vw,50px);">ZAAAP!</span>
+    </div>
+  </div>
+
+  <div class="comic-grid grid-1">
+    <div class="panel panel-dark" style="min-height:180px;">
+      <div class="panel-emoji panel-emoji-big">🧤🪖🕶️</div>
+      <div class="panel-caption">ASHWANTHAN GEARS UP!</div>
+      <div class="speech-bubble">"BIRTHDAY BLAZE — LET'S GOOOOO!!!"</div>
+    </div>
+  </div>
+
+  <div class="page-divider">— ⚡ — ⚡ — ⚡ —</div>
+  <div class="page-title">📖 CHAPTER 4: THE ULTIMATE RACE!</div>
+
+  <!-- PAGE 4 - THE RACE -->
+  <div class="comic-grid grid-1">
+    <div class="panel panel-grass" style="min-height:280px;">
+      <div class="narrator-box">The Grand Vrooom City Race Track — 3:00 PM</div>
+      <div class="action-lines"></div>
+      <div class="panel-emoji" style="font-size:clamp(40px,10vw,120px);">🏁🏎️💨😈🚗</div>
+      <div class="panel-caption" style="font-size:clamp(18px,4vw,35px);">THE RACE BEGINS!!!</div>
+      <div class="panel-text" style="font-size:clamp(13px,2.5vw,18px);">Thousands of people came to watch. The whole city held their breath...</div>
+    </div>
+  </div>
+
+  <div class="comic-grid grid-2">
+    <div class="panel panel-red">
+      <div class="narrator-box">LAP 1</div>
+      <div class="panel-emoji">😈💨</div>
+      <div class="panel-caption">VILLAIN TAKES THE LEAD!</div>
+      <div class="speech-bubble">"HA HA! You can't catch me, Birthday Boy!"</div>
+    </div>
+    <div class="panel panel-blue">
+      <div class="panel-emoji">😤🏎️</div>
+      <div class="panel-caption">ASHWANTHAN PUSHES HARDER!</div>
+      <div class="speech-bubble">"I'm just getting WARMED UP!"</div>
+    </div>
+  </div>
+
+  <div class="comic-grid grid-1">
+    <div class="panel panel-night" style="min-height:200px;">
+      <div class="action-lines"></div>
+      <span class="sound-effect" style="font-size:clamp(35px,8vw,90px);">VROOOOM!!!</span>
+      <div class="panel-text" style="font-size:clamp(14px,3vw,20px); margin-top:15px;">LAP 2 — Ashwanthan pressed the Birthday Boost button...</div>
+    </div>
+  </div>
+
+  <div class="comic-grid grid-3">
+    <div class="panel panel-fire">
+      <div class="panel-emoji">🔥</div>
+      <span class="sound-effect" style="font-size:clamp(20px,4vw,40px);">BLAST!</span>
+      <div class="panel-text">Golden flames shot from the exhaust!</div>
+    </div>
+    <div class="panel panel-gold">
+      <div class="panel-emoji">💫</div>
+      <span class="sound-effect" style="font-size:clamp(20px,4vw,40px);">ZOOM!</span>
+      <div class="panel-text">Birthday Blaze went INVISIBLE with speed!</div>
+    </div>
+    <div class="panel panel-sky">
+      <div class="panel-emoji">😱</div>
+      <div class="panel-caption">VILLAIN PANICS!</div>
+      <div class="speech-bubble">"W-WHERE DID HE GO?!"</div>
+    </div>
+  </div>
+
+  <div class="comic-grid grid-big-small">
+    <div class="panel panel-purple" style="min-height:260px;">
+      <div class="action-lines"></div>
+      <div class="panel-emoji" style="font-size:clamp(60px,12vw,130px);">🏎️💨💨💨</div>
+      <div class="panel-caption" style="font-size:clamp(18px,4vw,38px);">FINAL LAP — ASHWANTHAN FLIES PAST!</div>
+      <span class="sound-effect">FWOOOOSH!</span>
+    </div>
+    <div class="panel panel-orange">
+      <div class="panel-emoji">🏁</div>
+      <div class="panel-caption">THE FINISH LINE!</div>
+      <div class="panel-text">Ashwanthan crossed with 3 seconds to spare — a NEW WORLD RECORD!</div>
+      <div class="shout-bubble">NEW RECORD!</div>
+    </div>
+  </div>
+
+  <div class="page-divider">— 🎊 — 🎊 — 🎊 —</div>
+  <div class="page-title">📖 CHAPTER 5: THE CHAMPION!</div>
+
+  <!-- PAGE 5 - VICTORY -->
+  <div class="comic-grid grid-1">
+    <div class="panel panel-gold" style="min-height:300px;">
+      <div class="action-lines"></div>
+      <div class="panel-emoji" style="font-size:clamp(60px,15vw,160px);">🏆🎉🏆</div>
+      <div class="panel-caption" style="font-size:clamp(25px,6vw,55px);">ASHWANTHAN WINS!!!</div>
+      <div class="panel-text" style="font-size:clamp(14px,3vw,20px);">The crowd went WILD! Confetti rained from the sky!</div>
+      <span class="sound-effect" style="font-size:clamp(30px,7vw,80px);">HOORAY!!!</span>
+    </div>
+  </div>
+
+  <div class="comic-grid grid-3">
+    <div class="panel panel-green">
+      <div class="panel-emoji">😈➡️😢</div>
+      <div class="panel-caption">VILLAIN LEARNS!</div>
+      <div class="speech-bubble">"I... I lost. You're incredible, Ashwanthan."</div>
+    </div>
+    <div class="panel panel-sky">
+      <div class="panel-emoji">😊</div>
+      <div class="speech-bubble">"Everyone deserves birthdays! Want to race again — as FRIENDS?"</div>
+    </div>
+    <div class="panel panel-purple">
+      <div class="panel-emoji">🤝</div>
+      <div class="panel-caption">NEW FRIENDS!</div>
+      <div class="panel-text">Because champions are also KIND — that's what makes them TRUE heroes!</div>
+    </div>
+  </div>
+
+  <div class="comic-grid grid-1">
+    <div class="panel panel-fire" style="min-height:220px;">
+      <div class="action-lines"></div>
+      <div class="panel-emoji" style="font-size:clamp(50px,12vw,120px);">🎂🏎️⭐🏎️🎂</div>
+      <div class="panel-caption" style="font-size:clamp(18px,5vw,45px);">AND VROOOM CITY CELEBRATED ALL NIGHT!</div>
+      <div class="panel-text" style="font-size:clamp(13px,2.5vw,18px);">Every year, on this day, they race again — because Ashwanthan made birthdays LEGENDARY!</div>
+    </div>
+  </div>
+
+  <!-- FINAL PAGE -->
+  <div class="final-page">
+    <div class="final-title">🏆 HAPPY BIRTHDAY ASHWANTHAN! 🏆</div>
+    <span class="stars-row">⭐ ⭐ ⭐ ⭐ ⭐ ⭐</span>
+    <div class="final-text">
+      You are SIX years old today — and just like the<br>
+      <strong style="color:#FFD700;">Speed Champion</strong>,<br>
+      you are BRAVE, FAST, KIND, and AMAZING!<br><br>
+      May your birthday be full of<br>
+      🏎️ Fast Cars &nbsp; 🎂 Yummy Cake &nbsp; 🎁 Great Gifts<br>
+      and all the things that make YOU smile!
+    </div>
+    <span class="cars-parade">🏎️ 🚗 🚙 🏁 🚗 🏎️ 🚙</span>
+    <div class="final-text" style="color:#FFD700; font-size:clamp(18px,4vw,28px);">
+      THE END... or is it just the BEGINNING? 🚀
+    </div>
+    <span class="confetti-row">🎊 🎉 🎈 🎁 🎂 🎈 🎉 🎊</span>
+  </div>
+
+</div>
+
+</body>
+</html>
